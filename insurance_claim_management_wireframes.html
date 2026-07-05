@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Claim Management System - Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --color-background-primary: #0f172a;
+  --color-background-secondary: #1e293b;
+  --color-background-tertiary: #334155;
+  --color-background-info: rgba(56, 189, 248, 0.15);
+  --color-background-success: rgba(52, 211, 153, 0.15);
+  --color-background-warning: rgba(251, 191, 36, 0.15);
+  --color-background-danger: rgba(248, 113, 113, 0.15);
+  
+  --color-border-primary: #475569;
+  --color-border-secondary: #334155;
+  --color-border-tertiary: #1e293b;
+  --color-border-info: #38bdf8;
+  --color-border-success: #34d399;
+  --color-border-danger: #f87171;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary: #64748b;
+  --color-text-info: #38bdf8;
+  --color-text-success: #34d399;
+  --color-text-warning: #fbbf24;
+  --color-text-danger: #f87171;
+
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 40px 20px;
+  background-color: #020617;
+  background-image: radial-gradient(ellipse at top, #1e293b, #020617 80%);
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+
+*{box-sizing:border-box}
+.wf-app{display:flex;min-height:720px;max-width:1200px;margin:0 auto;border:1px solid #334155;border-radius:var(--border-radius-lg);overflow:hidden;font-size:13px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);}
+
+.wf-nav{width:196px;background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);padding:0;flex-shrink:0;display:flex;flex-direction:column}
+.wf-brand{padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.wf-brand-row{display:flex;align-items:center;gap:8px}
+.wf-brand-icon{width:26px;height:26px;border-radius:6px;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wf-brand-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.wf-brand-sub{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.wf-nav-label{font-size:10px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:0.07em;text-transform:uppercase;padding:10px 14px 4px}
+.wf-nb{display:flex;align-items:center;gap:7px;width:100%;padding:7px 14px;border:none;background:transparent;cursor:pointer;text-align:left;color:var(--color-text-secondary);font-size:12px;transition:background 0.12s}
+.wf-nb:hover{background:var(--color-background-primary);color:var(--color-text-primary)}
+.wf-nb.act{background:var(--color-background-primary);color:var(--color-text-info);font-weight:500;border-right:2px solid var(--color-border-info)}
+.wf-nb .nn{font-size:10px;background:var(--color-background-tertiary);border-radius:4px;padding:1px 5px;color:var(--color-text-tertiary);margin-left:auto}
+.wf-nb.act .nn{background:var(--color-background-info);color:var(--color-text-info)}
+.wf-content{flex:1;background:var(--color-background-primary)}
+.wf-screen{display:none;padding:0}
+.wf-screen.act{display:block}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.topbar-title{font-size:14px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.topbar-sub{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.sc-body{padding:14px 16px}
+.wf-tag{display:inline-flex;align-items:center;gap:3px;font-size:9px;background:var(--color-background-warning);color:var(--color-text-warning);padding:2px 6px;border-radius:10px;font-weight:500;vertical-align:middle}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--color-text-info)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.stat-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.stat-val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.stat-ch{font-size:10px;color:var(--color-text-success);margin-top:2px}
+.bdg{display:inline-flex;align-items:center;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px}
+.bdg-p{background:var(--color-background-warning);color:var(--color-text-warning)}
+.bdg-a{background:var(--color-background-success);color:var(--color-text-success)}
+.bdg-r{background:var(--color-background-danger);color:var(--color-text-danger)}
+.bdg-u{background:var(--color-background-info);color:var(--color-text-info)}
+.bdg-d{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.wf-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.wf-table th{text-align:left;padding:7px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:10px;font-weight:500;color:var(--color-text-secondary);white-space:nowrap}
+.wf-table td{padding:8px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-table tr:last-child td{border-bottom:none}
+.wf-table tr:hover td{background:var(--color-background-secondary)}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;font-size:12px;color:var(--color-text-primary);font-weight:500;transition:background 0.12s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-p{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.btn-s{background:var(--color-background-success);color:var(--color-text-success);border-color:var(--color-border-success)}
+.btn-d{background:var(--color-background-danger);color:var(--color-text-danger);border-color:var(--color-border-danger)}
+.btn-sm{padding:4px 9px;font-size:11px}
+.scard{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 14px;margin-bottom:12px;background:var(--color-background-primary)}
+.scard-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.form-label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px}
+.form-ctrl{width:100%;padding:7px 9px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgroup{margin-bottom:10px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.info-row:last-child{border-bottom:none}
+.info-k{color:var(--color-text-secondary)}
+.info-v{font-weight:500;color:var(--color-text-primary)}
+.timeline{padding-left:0}
+.tl-item{display:flex;gap:12px;padding-bottom:14px}
+.tl-item:last-child{padding-bottom:0}
+.tl-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.tl-line{width:2px;flex:1;margin:3px 0;min-height:10px}
+.tl-line-done{background:var(--color-background-success)}
+.tl-line-grey{background:var(--color-border-tertiary)}
+.tl-title{font-size:12px;font-weight:500;color:var(--color-text-primary);padding-top:5px}
+.tl-desc{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.tl-time{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+.upload-zone{border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:24px;text-align:center;cursor:pointer;margin-bottom:12px}
+.upload-zone:hover{background:var(--color-background-secondary)}
+.doc-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.doc-item:last-child{border-bottom:none}
+.doc-icon{width:28px;height:28px;border-radius:6px;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.progress{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;margin-top:3px}
+.pbar{height:100%;border-radius:3px;background:var(--color-background-info)}
+.pbar-s{background:var(--color-background-success)}
+.pbar-w{background:var(--color-background-warning)}
+.pbar-d{background:var(--color-background-danger)}
+.filter-bar{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.search-wrap{position:relative;flex:1}
+.search-wrap input{width:100%;padding:6px 9px 6px 28px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px}
+.search-wrap .si{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--color-text-tertiary)}
+.tab-grp{display:inline-flex;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:3px;gap:2px;margin-bottom:12px}
+.tab-btn{padding:4px 10px;border:none;background:transparent;cursor:pointer;border-radius:6px;font-size:11px;color:var(--color-text-secondary);font-weight:500}
+.tab-btn.act{background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+.notif{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:var(--border-radius-md);margin-bottom:12px;font-size:11px}
+.ni{background:var(--color-background-info);color:var(--color-text-info)}
+.nw{background:var(--color-background-warning);color:var(--color-text-warning)}
+.ns{background:var(--color-background-success);color:var(--color-text-success)}
+.step-bar{display:flex;align-items:center;padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);gap:0}
+.step{display:flex;align-items:center;gap:6px}
+.step-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.step-ln{flex:1;height:1px;background:var(--color-border-tertiary);margin:0 8px}
+.step-ln-done{background:var(--color-border-success)}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:100px}
+.cbar{flex:1;border-radius:3px 3px 0 0;min-width:14px}
+.chart-xlbls{display:flex;gap:5px;margin-top:5px}
+.cxlbl{flex:1;font-size:10px;color:var(--color-text-secondary);text-align:center}
+.mono{font-family:var(--font-mono);font-size:11px}
+.colid{color:var(--color-text-info)}
+</style>
+</head>
+<body>
+
+<div class="wf-app">
+<div class="wf-nav">
+  <div class="wf-brand">
+    <div class="wf-brand-row">
+      <div class="wf-brand-icon"><i class="ti ti-shield-check" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div>
+      <div><div class="wf-brand-name">ClaimsPro</div><div class="wf-brand-sub">v2.4 · SRE-PR</div></div>
+    </div>
+  </div>
+  <div class="wf-nav-label">Wireframes</div>
+  <button class="wf-nb act" onclick="sw('dashboard',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard <span class="nn">WF-01</span></button>
+  <button class="wf-nb" onclick="sw('claims-list',this)"><i class="ti ti-list-details" aria-hidden="true"></i> Claims List <span class="nn">WF-02</span></button>
+  <button class="wf-nb" onclick="sw('new-claim',this)"><i class="ti ti-file-plus" aria-hidden="true"></i> New Claim <span class="nn">WF-03</span></button>
+  <button class="wf-nb" onclick="sw('claim-detail',this)"><i class="ti ti-file-search" aria-hidden="true"></i> Claim Detail <span class="nn">WF-04</span></button>
+  <button class="wf-nb" onclick="sw('documents',this)"><i class="ti ti-files" aria-hidden="true"></i> Documents <span class="nn">WF-05</span></button>
+  <button class="wf-nb" onclick="sw('status-tracker',this)"><i class="ti ti-timeline" aria-hidden="true"></i> Status Tracker <span class="nn">WF-06</span></button>
+  <button class="wf-nb" onclick="sw('analytics',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Analytics <span class="nn">WF-07</span></button>
+  <div style="border-top:0.5px solid var(--color-border-tertiary);padding:10px 14px;margin-top:auto">
+    <div style="font-size:10px;color:var(--color-text-tertiary)">Software Engineering Requirements</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary)">Insurance Claim Management System</div>
+  </div>
+</div>
+
+<div class="wf-content">
+
+<!-- WF-01 DASHBOARD -->
+<div id="sc-dashboard" class="wf-screen act">
+  <div class="topbar">
+    <div><div class="topbar-title">Overview Dashboard <span class="wf-tag"><i class="ti ti-pencil" aria-hidden="true"></i> WF-01</span></div><div class="topbar-sub">Welcome back, J. Adams · Sunday, May 17, 2026</div></div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm"><i class="ti ti-bell" aria-hidden="true"></i></button>
+      <button class="btn btn-p btn-sm"><i class="ti ti-plus" aria-hidden="true"></i> New Claim</button>
+      <div class="avatar">JA</div>
+    </div>
+  </div>
+  <div class="sc-body">
+    <div class="notif ni"><i class="ti ti-info-circle" aria-hidden="true"></i> 3 claims require your attention — review pending approvals before end of business today.</div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-lbl"><i class="ti ti-files" aria-hidden="true"></i> Total Claims</div><div class="stat-val">1,482</div><div class="stat-ch">↑ 12% this month</div></div>
+      <div class="stat-card"><div class="stat-lbl" style="color:var(--color-text-warning)"><i class="ti ti-clock" aria-hidden="true"></i> Pending Review</div><div class="stat-val" style="color:var(--color-text-warning)">247</div><div class="stat-ch" style="color:var(--color-text-secondary)">18 added today</div></div>
+      <div class="stat-card"><div class="stat-lbl" style="color:var(--color-text-success)"><i class="ti ti-check" aria-hidden="true"></i> Approved</div><div class="stat-val" style="color:var(--color-text-success)">1,094</div><div class="stat-ch">74% approval rate</div></div>
+      <div class="stat-card"><div class="stat-lbl"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> Avg. Processing</div><div class="stat-val">4.2d</div><div class="stat-ch">↓ 0.8d improvement</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px">
+      <div class="scard">
+        <div class="scard-title"><i class="ti ti-list" aria-hidden="true"></i> Recent Claims</div>
+        <table class="wf-table">
+          <thead><tr><th style="width:90px">Claim ID</th><th>Claimant</th><th>Type</th><th style="width:70px">Amount</th><th style="width:90px">Status</th><th style="width:50px">Action</th></tr></thead>
+          <tbody>
+            <tr><td class="colid mono">#CLM-2847</td><td>Sarah Mitchell</td><td>Auto Accident</td><td class="mono">$12,400</td><td><span class="bdg bdg-p">Pending</span></td><td><button class="btn btn-sm">View</button></td></tr>
+            <tr><td class="colid mono">#CLM-2846</td><td>James Okafor</td><td>Property</td><td class="mono">$8,750</td><td><span class="bdg bdg-u">Under Review</span></td><td><button class="btn btn-sm">View</button></td></tr>
+            <tr><td class="colid mono">#CLM-2845</td><td>Priya Sharma</td><td>Medical</td><td class="mono">$3,200</td><td><span class="bdg bdg-a">Approved</span></td><td><button class="btn btn-sm">View</button></td></tr>
+            <tr><td class="colid mono">#CLM-2844</td><td>Carlos Reyes</td><td>Theft</td><td class="mono">$5,900</td><td><span class="bdg bdg-r">Rejected</span></td><td><button class="btn btn-sm">View</button></td></tr>
+            <tr><td class="colid mono">#CLM-2843</td><td>Emma Watson</td><td>Fire Damage</td><td class="mono">$28,100</td><td><span class="bdg bdg-u">Under Review</span></td><td><button class="btn btn-sm">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-chart-donut" aria-hidden="true"></i> Claims by Type</div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="26" fill="none" stroke="var(--color-background-info)" stroke-width="14" stroke-dasharray="81.7 163.4" stroke-dashoffset="0"/><circle cx="36" cy="36" r="26" fill="none" stroke="var(--color-background-success)" stroke-width="14" stroke-dasharray="49 163.4" stroke-dashoffset="-81.7"/><circle cx="36" cy="36" r="26" fill="none" stroke="var(--color-background-warning)" stroke-width="14" stroke-dasharray="33.4 163.4" stroke-dashoffset="-130.7"/></svg>
+            <div style="font-size:11px">
+              <div style="display:flex;align-items:center;gap:5px;margin-bottom:5px"><span style="width:9px;height:9px;border-radius:2px;background:var(--color-background-info);display:inline-block"></span>Auto 50%</div>
+              <div style="display:flex;align-items:center;gap:5px;margin-bottom:5px"><span style="width:9px;height:9px;border-radius:2px;background:var(--color-background-success);display:inline-block"></span>Property 30%</div>
+              <div style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:var(--color-background-warning);display:inline-block"></span>Medical 20%</div>
+            </div>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-bolt" aria-hidden="true"></i> Quick Actions</div>
+          <button class="btn" style="width:100%;justify-content:flex-start;margin-bottom:5px;font-size:11px"><i class="ti ti-file-plus" aria-hidden="true"></i> File New Claim</button>
+          <button class="btn" style="width:100%;justify-content:flex-start;margin-bottom:5px;font-size:11px"><i class="ti ti-search" aria-hidden="true"></i> Search Claimant</button>
+          <button class="btn" style="width:100%;justify-content:flex-start;font-size:11px"><i class="ti ti-download" aria-hidden="true"></i> Export Report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WF-02 CLAIMS LIST -->
+<div id="sc-claims-list" class="wf-screen">
+  <div class="topbar">
+    <div><div class="topbar-title">All Claims <span class="wf-tag"><i class="ti ti-pencil" aria-hidden="true"></i> WF-02</span></div><div class="topbar-sub">1,482 total records</div></div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm"><i class="ti ti-download" aria-hidden="true"></i> Export</button>
+      <button class="btn btn-p btn-sm"><i class="ti ti-plus" aria-hidden="true"></i> New Claim</button>
+    </div>
+  </div>
+  <div class="sc-body">
+    <div class="filter-bar">
+      <div class="search-wrap"><i class="ti ti-search si" aria-hidden="true"></i><input type="text" placeholder="Search by claimant, ID, or policy…"></div>
+      <select class="form-ctrl" style="width:auto;padding:6px 8px"><option>All Types</option><option>Auto</option><option>Property</option><option>Medical</option><option>Theft</option></select>
+      <select class="form-ctrl" style="width:auto;padding:6px 8px"><option>Newest first</option><option>Oldest first</option><option>Amount: High</option></select>
+    </div>
+    <div class="tab-grp">
+      <button class="tab-btn act">All (1,482)</button>
+      <button class="tab-btn">Pending (247)</button>
+      <button class="tab-btn">Under Review (189)</button>
+      <button class="tab-btn">Approved (1,094)</button>
+      <button class="tab-btn">Rejected (141)</button>
+    </div>
+    <div class="scard">
+      <table class="wf-table">
+        <thead><tr><th style="width:20px"><input type="checkbox" style="width:13px"></th><th style="width:80px">Claim ID</th><th style="width:100px">Claimant</th><th style="width:80px">Policy #</th><th style="width:72px">Type</th><th style="width:70px">Amount</th><th style="width:80px">Submitted</th><th style="width:70px">Adjuster</th><th style="width:90px">Status</th><th style="width:50px">Action</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" style="width:13px"></td><td class="colid mono">#CLM-2847</td><td>Sarah Mitchell</td><td class="mono">POL-10283</td><td>Auto</td><td class="mono">$12,400</td><td style="color:var(--color-text-secondary)">May 14 '26</td><td>J. Adams</td><td><span class="bdg bdg-p">Pending</span></td><td><button class="btn btn-sm">View</button></td></tr>
+          <tr><td><input type="checkbox" style="width:13px"></td><td class="colid mono">#CLM-2846</td><td>James Okafor</td><td class="mono">POL-09847</td><td>Property</td><td class="mono">$8,750</td><td style="color:var(--color-text-secondary)">May 13 '26</td><td>M. Torres</td><td><span class="bdg bdg-u">Under Review</span></td><td><button class="btn btn-sm">View</button></td></tr>
+          <tr><td><input type="checkbox" style="width:13px"></td><td class="colid mono">#CLM-2845</td><td>Priya Sharma</td><td class="mono">POL-10192</td><td>Medical</td><td class="mono">$3,200</td><td style="color:var(--color-text-secondary)">May 12 '26</td><td>K. Lee</td><td><span class="bdg bdg-a">Approved</span></td><td><button class="btn btn-sm">View</button></td></tr>
+          <tr><td><input type="checkbox" style="width:13px"></td><td class="colid mono">#CLM-2844</td><td>Carlos Reyes</td><td class="mono">POL-08831</td><td>Theft</td><td class="mono">$5,900</td><td style="color:var(--color-text-secondary)">May 11 '26</td><td>J. Adams</td><td><span class="bdg bdg-r">Rejected</span></td><td><button class="btn btn-sm">View</button></td></tr>
+          <tr><td><input type="checkbox" style="width:13px"></td><td class="colid mono">#CLM-2843</td><td>Emma Watson</td><td class="mono">POL-10041</td><td>Fire</td><td class="mono">$28,100</td><td style="color:var(--color-text-secondary)">May 10 '26</td><td>M. Torres</td><td><span class="bdg bdg-u">Under Review</span></td><td><button class="btn btn-sm">View</button></td></tr>
+          <tr><td><input type="checkbox" style="width:13px"></td><td class="colid mono">#CLM-2842</td><td>David Patel</td><td class="mono">POL-09213</td><td>Auto</td><td class="mono">$6,300</td><td style="color:var(--color-text-secondary)">May 09 '26</td><td>K. Lee</td><td><span class="bdg bdg-a">Approved</span></td><td><button class="btn btn-sm">View</button></td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:0.5px solid var(--color-border-tertiary)">
+        <span style="font-size:11px;color:var(--color-text-secondary)">Showing 1–20 of 1,482 claims</span>
+        <div style="display:flex;gap:3px">
+          <button class="btn btn-sm" disabled>← Prev</button>
+          <button class="btn btn-sm btn-p">1</button>
+          <button class="btn btn-sm">2</button>
+          <button class="btn btn-sm">3</button>
+          <button class="btn btn-sm">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WF-03 NEW CLAIM FORM -->
+<div id="sc-new-claim" class="wf-screen">
+  <div class="topbar">
+    <div><div class="topbar-title">New Claim Submission <span class="wf-tag"><i class="ti ti-pencil" aria-hidden="true"></i> WF-03</span></div><div class="topbar-sub">Multi-step claim form</div></div>
+    <div class="topbar-actions"><button class="btn btn-sm"><i class="ti ti-x" aria-hidden="true"></i> Cancel</button></div>
+  </div>
+  <div class="step-bar">
+    <div class="step"><div class="step-num" style="background:var(--color-background-success);color:var(--color-text-success)"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i></div><span style="font-size:11px;font-weight:500;color:var(--color-text-success)">Policy Info</span></div>
+    <div class="step-ln step-ln-done"></div>
+    <div class="step"><div class="step-num" style="background:var(--color-background-info);color:var(--color-text-info)">2</div><span style="font-size:11px;font-weight:500;color:var(--color-text-info)">Incident Details</span></div>
+    <div class="step-ln"></div>
+    <div class="step"><div class="step-num" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">3</div><span style="font-size:11px;color:var(--color-text-secondary)">Documents & Review</span></div>
+  </div>
+  <div class="sc-body">
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px">
+      <div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-car-crash" aria-hidden="true"></i> Incident Information</div>
+          <div class="form-row"><div class="fgroup"><label class="form-label">Claim Type *</label><select class="form-ctrl"><option>Auto Accident</option><option>Property Damage</option><option>Medical</option><option>Theft</option></select></div><div class="fgroup"><label class="form-label">Date of Incident *</label><input type="date" class="form-ctrl" value="2026-05-10"></div></div>
+          <div class="form-row"><div class="fgroup"><label class="form-label">Incident Location *</label><input type="text" class="form-ctrl" placeholder="Address or description"></div><div class="fgroup"><label class="form-label">Estimated Loss *</label><input type="text" class="form-ctrl" placeholder="$ 0.00"></div></div>
+          <div class="fgroup"><label class="form-label">Incident Description *</label><textarea class="form-ctrl" rows="4" placeholder="Describe what happened, how, and any circumstances…"></textarea></div>
+          <div class="form-row"><div class="fgroup"><label class="form-label">Police / Incident Report #</label><input type="text" class="form-ctrl" placeholder="Optional"></div><div class="fgroup"><label class="form-label">Witnesses Present?</label><select class="form-ctrl"><option>No witnesses</option><option>Yes — info attached</option></select></div></div>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-user" aria-hidden="true"></i> Third-Party Information</div>
+          <div class="form-row"><div class="fgroup"><label class="form-label">Third-Party Name</label><input type="text" class="form-ctrl" placeholder="If applicable"></div><div class="fgroup"><label class="form-label">Contact</label><input type="text" class="form-ctrl" placeholder="Phone or email"></div></div>
+          <div class="fgroup"><label class="form-label">Third-Party Insurance</label><input type="text" class="form-ctrl" placeholder="Company name & policy number"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <button class="btn"><i class="ti ti-arrow-left" aria-hidden="true"></i> Previous</button>
+          <button class="btn btn-p"><i class="ti ti-arrow-right" aria-hidden="true"></i> Continue to Documents</button>
+        </div>
+      </div>
+      <div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-file-description" aria-hidden="true"></i> Policy on File</div>
+          <div class="info-row"><span class="info-k">Policy Holder</span><span class="info-v">Sarah Mitchell</span></div>
+          <div class="info-row"><span class="info-k">Policy #</span><span class="info-v mono">POL-10283</span></div>
+          <div class="info-row"><span class="info-k">Coverage</span><span class="info-v">Comprehensive Auto</span></div>
+          <div class="info-row"><span class="info-k">Limit</span><span class="info-v">$50,000</span></div>
+          <div class="info-row"><span class="info-k">Deductible</span><span class="info-v">$500</span></div>
+          <div class="info-row"><span class="info-k">Status</span><span class="info-v"><span class="bdg bdg-a">Active</span></span></div>
+        </div>
+        <div class="notif nw" style="font-size:11px"><i class="ti ti-alert-triangle" aria-hidden="true"></i> $500 deductible applies to this claim type.</div>
+        <div class="scard">
+          <div class="scard-title" style="font-size:11px"><i class="ti ti-checklist" aria-hidden="true"></i> Progress</div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Step 2 of 3 — 66% complete</div>
+          <div class="progress"><div class="pbar" style="width:66%"></div></div>
+          <div style="font-size:10px;color:var(--color-text-secondary);margin-top:5px">Fill required fields (*) to continue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WF-04 CLAIM DETAIL -->
+<div id="sc-claim-detail" class="wf-screen">
+  <div class="topbar">
+    <div><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:2px"><i class="ti ti-chevron-left" aria-hidden="true"></i> Back to Claims List</div><div class="topbar-title">Claim #CLM-2847 <span class="bdg bdg-p" style="font-size:11px;vertical-align:middle">Pending Review</span> <span class="wf-tag"><i class="ti ti-pencil" aria-hidden="true"></i> WF-04</span></div></div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm"><i class="ti ti-printer" aria-hidden="true"></i></button>
+      <button class="btn btn-sm"><i class="ti ti-download" aria-hidden="true"></i></button>
+      <button class="btn btn-d btn-sm"><i class="ti ti-x" aria-hidden="true"></i> Reject</button>
+      <button class="btn btn-s btn-sm"><i class="ti ti-check" aria-hidden="true"></i> Approve</button>
+    </div>
+  </div>
+  <div class="sc-body">
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px">
+      <div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-info-circle" aria-hidden="true"></i> Claim Overview</div>
+          <div class="form-row">
+            <div><div class="info-row"><span class="info-k">Claimant</span><span class="info-v">Sarah Mitchell</span></div><div class="info-row"><span class="info-k">Claim Type</span><span class="info-v">Auto Accident</span></div><div class="info-row"><span class="info-k">Incident Date</span><span class="info-v">May 10, 2026</span></div><div class="info-row"><span class="info-k">Filed Date</span><span class="info-v">May 14, 2026</span></div></div>
+            <div><div class="info-row"><span class="info-k">Policy #</span><span class="info-v mono">POL-10283</span></div><div class="info-row"><span class="info-k">Claimed Amount</span><span class="info-v mono">$12,400.00</span></div><div class="info-row"><span class="info-k">Deductible</span><span class="info-v">$500.00</span></div><div class="info-row"><span class="info-k">Adjuster</span><span class="info-v">J. Adams</span></div></div>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-note" aria-hidden="true"></i> Incident Description</div>
+          <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Rear-end collision at Oak St. & 3rd Ave. Claimant's vehicle was stationary at a red light when struck by a third-party. Damage to rear bumper, trunk panel, and exhaust system. Police report filed on scene (Report #PD-2026-4491).</p>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-files" aria-hidden="true"></i> Attached Documents <span style="background:var(--color-background-info);color:var(--color-text-info);font-size:10px;padding:1px 7px;border-radius:20px;margin-left:4px">3 files</span></div>
+          <div class="doc-item"><div class="doc-icon"><i class="ti ti-file-text" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Police_Report_PD-2026-4491.pdf</div><div style="font-size:10px;color:var(--color-text-secondary)">PDF · 1.2 MB · May 14</div></div><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button></div>
+          <div class="doc-item"><div class="doc-icon"><i class="ti ti-photo" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Vehicle_Damage_Photos.zip</div><div style="font-size:10px;color:var(--color-text-secondary)">ZIP · 8.4 MB · May 14</div></div><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button></div>
+          <div class="doc-item"><div class="doc-icon"><i class="ti ti-file-text" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Repair_Estimate_AutoMax.pdf</div><div style="font-size:10px;color:var(--color-text-secondary)">PDF · 0.8 MB · May 15</div></div><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-message" aria-hidden="true"></i> Adjuster Notes</div>
+          <textarea class="form-ctrl" rows="3" placeholder="Add internal notes about this claim…"></textarea>
+          <div style="text-align:right;margin-top:7px"><button class="btn btn-p btn-sm">Save Note</button></div>
+        </div>
+      </div>
+      <div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-timeline" aria-hidden="true"></i> Claim Timeline</div>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-success)"><i class="ti ti-check" style="font-size:12px;color:var(--color-text-success)" aria-hidden="true"></i></div><div class="tl-line tl-line-done"></div></div><div><div class="tl-title">Claim Submitted</div><div class="tl-time">May 14 · 09:32 AM</div></div></div>
+            <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-success)"><i class="ti ti-check" style="font-size:12px;color:var(--color-text-success)" aria-hidden="true"></i></div><div class="tl-line tl-line-done"></div></div><div><div class="tl-title">Documents Verified</div><div class="tl-desc">3 of 4 required docs uploaded</div><div class="tl-time">May 14 · 11:14 AM</div></div></div>
+            <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-info);border:2px solid var(--color-border-info)"><i class="ti ti-user" style="font-size:12px;color:var(--color-text-info)" aria-hidden="true"></i></div><div class="tl-line tl-line-grey"></div></div><div><div class="tl-title" style="color:var(--color-text-info)">Under Adjuster Review <span class="bdg bdg-u" style="font-size:9px">Active</span></div><div class="tl-desc">Assigned to J. Adams</div><div class="tl-time">May 15 · 10:00 AM</div></div></div>
+            <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-secondary)"><i class="ti ti-gavel" style="font-size:12px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div><div class="tl-line tl-line-grey"></div></div><div><div class="tl-title" style="color:var(--color-text-secondary)">Decision</div><div class="tl-time" style="color:var(--color-text-tertiary)">Expected May 19</div></div></div>
+            <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-secondary)"><i class="ti ti-cash" style="font-size:12px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div></div><div><div class="tl-title" style="color:var(--color-text-secondary)">Payment</div><div class="tl-desc" style="color:var(--color-text-tertiary)">Pending approval</div></div></div>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-user-circle" aria-hidden="true"></i> Claimant Contact</div>
+          <div class="info-row"><span class="info-k">Phone</span><span class="info-v">+1 (415) 555-0182</span></div>
+          <div class="info-row"><span class="info-k">Email</span><span class="info-v" style="color:var(--color-text-info);font-size:11px">s.mitchell@email.com</span></div>
+          <div class="info-row"><span class="info-k">Address</span><span class="info-v">412 Oak St, SF, CA</span></div>
+          <button class="btn" style="width:100%;justify-content:center;margin-top:8px;font-size:11px"><i class="ti ti-mail" aria-hidden="true"></i> Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WF-05 DOCUMENTS -->
+<div id="sc-documents" class="wf-screen">
+  <div class="topbar">
+    <div><div class="topbar-title">Document Management <span class="wf-tag"><i class="ti ti-pencil" aria-hidden="true"></i> WF-05</span></div><div class="topbar-sub">Linked to Claim #CLM-2847</div></div>
+    <div class="topbar-actions"><button class="btn btn-p btn-sm"><i class="ti ti-upload" aria-hidden="true"></i> Upload Files</button></div>
+  </div>
+  <div class="sc-body">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+      <div>
+        <div class="upload-zone">
+          <i class="ti ti-cloud-upload" style="font-size:28px;color:var(--color-text-tertiary);display:block;margin:0 auto 8px" aria-hidden="true"></i>
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px">Drag & drop files here</div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:10px">PDF, JPG, PNG, ZIP — max 25 MB per file</div>
+          <button class="btn btn-sm"><i class="ti ti-folder-open" aria-hidden="true"></i> Browse Files</button>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-checklist" aria-hidden="true"></i> Required Documents</div>
+          <div class="doc-item"><div class="doc-icon" style="background:var(--color-background-success)"><i class="ti ti-check" style="font-size:14px;color:var(--color-text-success)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Police / Incident Report</div><div style="font-size:10px;color:var(--color-text-secondary)">Police_Report_PD-2026-4491.pdf</div></div><span class="bdg bdg-a">Done</span></div>
+          <div class="doc-item"><div class="doc-icon" style="background:var(--color-background-success)"><i class="ti ti-check" style="font-size:14px;color:var(--color-text-success)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Damage Photographs</div><div style="font-size:10px;color:var(--color-text-secondary)">Vehicle_Damage_Photos.zip</div></div><span class="bdg bdg-a">Done</span></div>
+          <div class="doc-item"><div class="doc-icon" style="background:var(--color-background-success)"><i class="ti ti-check" style="font-size:14px;color:var(--color-text-success)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Repair Estimate</div><div style="font-size:10px;color:var(--color-text-secondary)">Repair_Estimate_AutoMax.pdf</div></div><span class="bdg bdg-a">Done</span></div>
+          <div class="doc-item"><div class="doc-icon" style="background:var(--color-background-warning)"><i class="ti ti-upload" style="font-size:14px;color:var(--color-text-warning)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Medical Report</div><div style="font-size:10px;color:var(--color-text-secondary)">Required if injury was sustained</div></div><span class="bdg bdg-p">Missing</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="scard" style="margin-bottom:12px">
+          <div class="scard-title"><i class="ti ti-files" aria-hidden="true"></i> All Uploaded Files</div>
+          <div class="filter-bar"><div class="search-wrap"><i class="ti ti-search si" aria-hidden="true"></i><input type="text" placeholder="Search documents…"></div></div>
+          <div class="doc-item"><div class="doc-icon"><i class="ti ti-file-text" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Police_Report_PD-2026-4491.pdf</div><div style="font-size:10px;color:var(--color-text-secondary)">PDF · 1.2 MB · May 14 · CLM-2847</div></div><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button><button class="btn btn-sm"><i class="ti ti-download" aria-hidden="true"></i></button></div>
+          <div class="doc-item"><div class="doc-icon"><i class="ti ti-photo" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Vehicle_Damage_Photos.zip</div><div style="font-size:10px;color:var(--color-text-secondary)">ZIP · 8.4 MB · May 14 · CLM-2847</div></div><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button><button class="btn btn-sm"><i class="ti ti-download" aria-hidden="true"></i></button></div>
+          <div class="doc-item"><div class="doc-icon"><i class="ti ti-file-text" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Repair_Estimate_AutoMax.pdf</div><div style="font-size:10px;color:var(--color-text-secondary)">PDF · 0.8 MB · May 15 · CLM-2847</div></div><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button><button class="btn btn-sm"><i class="ti ti-download" aria-hidden="true"></i></button></div>
+          <div class="doc-item"><div class="doc-icon"><i class="ti ti-file-text" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500">Medical_Assessment_CLM2845.pdf</div><div style="font-size:10px;color:var(--color-text-secondary)">PDF · 2.1 MB · May 12 · CLM-2845</div></div><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button><button class="btn btn-sm"><i class="ti ti-download" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-database" aria-hidden="true"></i> Storage</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:3px">12.5 GB used of 50 GB</div>
+          <div class="progress"><div class="pbar" style="width:25%"></div></div>
+          <div style="font-size:10px;color:var(--color-text-secondary);margin-top:4px">25% capacity — storage healthy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WF-06 STATUS TRACKER -->
+<div id="sc-status-tracker" class="wf-screen">
+  <div class="topbar">
+    <div><div class="topbar-title">Claim Status Tracker <span class="wf-tag"><i class="ti ti-pencil" aria-hidden="true"></i> WF-06</span></div><div class="topbar-sub">Claimant-facing progress view</div></div>
+    <div class="topbar-actions"><button class="btn btn-sm"><i class="ti ti-share" aria-hidden="true"></i> Share Status Link</button></div>
+  </div>
+  <div class="sc-body">
+    <div class="notif ns"><i class="ti ti-check" aria-hidden="true"></i> Repair estimate received ($12,400). Your claim is under review by Adjuster J. Adams.</div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px">
+      <div class="stat-card"><div class="stat-lbl">Claim Reference</div><div style="font-size:15px;font-weight:500;font-family:var(--font-mono);color:var(--color-text-info)">#CLM-2847</div></div>
+      <div class="stat-card"><div class="stat-lbl">Current Status</div><div style="margin-top:4px"><span class="bdg bdg-u" style="font-size:12px;padding:4px 10px">Under Review</span></div></div>
+      <div class="stat-card"><div class="stat-lbl">Days Elapsed</div><div class="stat-val">3</div><div class="stat-ch" style="color:var(--color-text-secondary)">of 7-day est. period</div></div>
+      <div class="stat-card"><div class="stat-lbl">Decision Expected</div><div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">May 19, 2026</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px">
+      <div class="scard">
+        <div class="scard-title"><i class="ti ti-timeline" aria-hidden="true"></i> Claim Journey</div>
+        <div style="padding:4px 0">
+          <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-success);width:32px;height:32px"><i class="ti ti-check" style="font-size:14px;color:var(--color-text-success)" aria-hidden="true"></i></div><div class="tl-line tl-line-done" style="min-height:16px"></div></div><div><div class="tl-title">Claim Submitted</div><div class="tl-desc">Received and logged in our system</div><div class="tl-time">May 14, 2026 · 09:32 AM</div></div></div>
+          <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-success);width:32px;height:32px"><i class="ti ti-check" style="font-size:14px;color:var(--color-text-success)" aria-hidden="true"></i></div><div class="tl-line tl-line-done" style="min-height:16px"></div></div><div><div class="tl-title">Documents Verified</div><div class="tl-desc">Police report, photos, and repair estimate confirmed</div><div class="tl-time">May 15, 2026 · 11:00 AM</div></div></div>
+          <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-info);width:32px;height:32px;border:2px solid var(--color-border-info)"><i class="ti ti-user" style="font-size:14px;color:var(--color-text-info)" aria-hidden="true"></i></div><div class="tl-line tl-line-grey" style="min-height:16px"></div></div><div><div class="tl-title" style="color:var(--color-text-info)">Adjuster Review <span class="bdg bdg-u" style="font-size:9px">In Progress</span></div><div class="tl-desc">Adjuster J. Adams is reviewing your claim</div><div class="tl-time">Since May 15, 2026</div></div></div>
+          <div class="tl-item"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-secondary);width:32px;height:32px"><i class="ti ti-gavel" style="font-size:14px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div><div class="tl-line tl-line-grey" style="min-height:16px"></div></div><div><div class="tl-title" style="color:var(--color-text-secondary)">Decision</div><div class="tl-desc" style="color:var(--color-text-tertiary)">Formal approve or reject notification</div><div class="tl-time" style="color:var(--color-text-tertiary)">Expected May 19, 2026</div></div></div>
+          <div class="tl-item" style="padding-bottom:0"><div class="tl-col"><div class="tl-dot" style="background:var(--color-background-secondary);width:32px;height:32px"><i class="ti ti-cash" style="font-size:14px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div></div><div><div class="tl-title" style="color:var(--color-text-secondary)">Payment Processed</div><div class="tl-desc" style="color:var(--color-text-tertiary)">Settlement upon approval</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="scard" style="margin-bottom:12px">
+          <div class="scard-title"><i class="ti ti-message-dots" aria-hidden="true"></i> Messages</div>
+          <div style="padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+            <div style="font-size:11px;font-weight:500">J. Adams (Adjuster)</div>
+            <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Could you confirm the mileage at time of accident?</div>
+            <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px">May 15 · 2:14 PM</div>
+          </div>
+          <div style="padding:7px 0">
+            <div style="font-size:11px;font-weight:500">System</div>
+            <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Repair estimate received — $12,400.00</div>
+            <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px">May 15 · 11:02 AM</div>
+          </div>
+          <button class="btn" style="width:100%;justify-content:center;margin-top:8px;font-size:11px"><i class="ti ti-send" aria-hidden="true"></i> Reply to Adjuster</button>
+        </div>
+        <div class="scard">
+          <div class="scard-title"><i class="ti ti-help-circle" aria-hidden="true"></i> Need Help?</div>
+          <button class="btn" style="width:100%;justify-content:flex-start;margin-bottom:5px;font-size:11px"><i class="ti ti-phone" aria-hidden="true"></i> Call 1-800-CLAIMS</button>
+          <button class="btn" style="width:100%;justify-content:flex-start;font-size:11px"><i class="ti ti-mail" aria-hidden="true"></i> Email Support</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WF-07 ANALYTICS -->
+<div id="sc-analytics" class="wf-screen">
+  <div class="topbar">
+    <div><div class="topbar-title">Reports & Analytics <span class="wf-tag"><i class="ti ti-pencil" aria-hidden="true"></i> WF-07</span></div><div class="topbar-sub">Business intelligence for claim operations</div></div>
+    <div class="topbar-actions">
+      <select class="form-ctrl" style="width:auto;padding:5px 8px;font-size:11px"><option>Last 30 days</option><option>Last 90 days</option><option>This Year</option></select>
+      <button class="btn btn-p btn-sm"><i class="ti ti-download" aria-hidden="true"></i> Export PDF</button>
+    </div>
+  </div>
+  <div class="sc-body">
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-lbl">Claims Filed</div><div class="stat-val">342</div><div class="stat-ch">↑ 8% vs last month</div></div>
+      <div class="stat-card"><div class="stat-lbl">Total Payout</div><div class="stat-val">$1.4M</div><div class="stat-ch" style="color:var(--color-text-secondary)">May 2026</div></div>
+      <div class="stat-card"><div class="stat-lbl">Approval Rate</div><div class="stat-val">74%</div><div class="stat-ch">↑ 3% improvement</div></div>
+      <div class="stat-card"><div class="stat-lbl">Avg. Cycle Time</div><div class="stat-val">4.2d</div><div class="stat-ch">↓ 0.8d faster</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+      <div class="scard">
+        <div class="scard-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Monthly Claims Filed</div>
+        <div id="bar-chart" class="chart-bars"></div>
+        <div id="bar-labels" class="chart-xlbls"></div>
+      </div>
+      <div class="scard">
+        <div class="scard-title"><i class="ti ti-chart-donut" aria-hidden="true"></i> Claims by Status</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:20px;padding:4px 0">
+          <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="33" fill="none" stroke="var(--color-background-success)" stroke-width="18" stroke-dasharray="154.3 207.3" stroke-dashoffset="0"/><circle cx="45" cy="45" r="33" fill="none" stroke="var(--color-background-warning)" stroke-width="18" stroke-dasharray="33.2 207.3" stroke-dashoffset="-154.3"/><circle cx="45" cy="45" r="33" fill="none" stroke="var(--color-background-danger)" stroke-width="18" stroke-dasharray="20.7 207.3" stroke-dashoffset="-187.5"/><text x="45" y="49" text-anchor="middle" font-size="11" font-weight="500" fill="var(--color-text-primary)">1,482</text></svg>
+          <div style="font-size:11px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><span style="width:10px;height:10px;border-radius:2px;background:var(--color-background-success);display:inline-block"></span><div><div style="font-weight:500">Approved</div><div style="color:var(--color-text-secondary)">1,094 · 74%</div></div></div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><span style="width:10px;height:10px;border-radius:2px;background:var(--color-background-warning);display:inline-block"></span><div><div style="font-weight:500">Pending</div><div style="color:var(--color-text-secondary)">247 · 16%</div></div></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:var(--color-background-danger);display:inline-block"></span><div><div style="font-weight:500">Rejected</div><div style="color:var(--color-text-secondary)">141 · 10%</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="scard">
+        <div class="scard-title"><i class="ti ti-clock" aria-hidden="true"></i> Avg. Processing Time by Claim Type</div>
+        <table class="wf-table" style="font-size:11px">
+          <thead><tr><th>Type</th><th>Avg Days</th><th>Volume</th><th>Trend</th></tr></thead>
+          <tbody>
+            <tr><td>Auto Accident</td><td>3.8d</td><td>520</td><td style="color:var(--color-text-success)">↓ 12%</td></tr>
+            <tr><td>Property Damage</td><td>5.2d</td><td>380</td><td style="color:var(--color-text-success)">↓ 5%</td></tr>
+            <tr><td>Medical</td><td>4.1d</td><td>290</td><td style="color:var(--color-text-danger)">↑ 2%</td></tr>
+            <tr><td>Theft</td><td>6.7d</td><td>180</td><td style="color:var(--color-text-success)">↓ 8%</td></tr>
+            <tr><td>Natural Disaster</td><td>9.3d</td><td>112</td><td style="color:var(--color-text-danger)">↑ 4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scard">
+        <div class="scard-title"><i class="ti ti-users" aria-hidden="true"></i> Top Adjusters by Throughput</div>
+        <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="font-weight:500">J. Adams</span><span style="color:var(--color-text-secondary)">142 claims</span></div><div class="progress"><div class="pbar pbar-s" style="width:90%"></div></div></div>
+        <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="font-weight:500">M. Torres</span><span style="color:var(--color-text-secondary)">128 claims</span></div><div class="progress"><div class="pbar" style="width:80%"></div></div></div>
+        <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="font-weight:500">K. Lee</span><span style="color:var(--color-text-secondary)">97 claims</span></div><div class="progress"><div class="pbar pbar-w" style="width:61%"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="font-weight:500">A. Patel</span><span style="color:var(--color-text-secondary)">81 claims</span></div><div class="progress"><div class="pbar pbar-d" style="width:51%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+function sw(name, btn) {
+  document.querySelectorAll('.wf-screen').forEach(s => s.classList.remove('act'));
+  document.querySelectorAll('.wf-nb').forEach(b => b.classList.remove('act'));
+  document.getElementById('sc-' + name).classList.add('act');
+  btn.classList.add('act');
+}
+
+const months = ['Nov','Dec','Jan','Feb','Mar','Apr'];
+const vals = [210,195,260,280,310,342];
+const mx = Math.max(...vals);
+const bc = document.getElementById('bar-chart');
+const bl = document.getElementById('bar-labels');
+const barColors = ['var(--color-background-secondary)','var(--color-background-secondary)','var(--color-background-info)','var(--color-background-info)','var(--color-background-info)','var(--color-text-info)'];
+months.forEach((m,i) => {
+  const b = document.createElement('div');
+  b.className = 'cbar';
+  b.style.cssText = 'height:' + Math.round((vals[i]/mx)*100) + '%;background:' + (i===5?'var(--color-background-info)':'var(--color-background-secondary)') + ';border:' + (i===5?'2px solid var(--color-border-info)':'0.5px solid var(--color-border-tertiary)');
+  b.title = m + ': ' + vals[i];
+  bc.appendChild(b);
+  const l = document.createElement('div');
+  l.className = 'cxlbl';
+  l.textContent = m;
+  bl.appendChild(l);
+});
+</script>
+</body>
+</html>
