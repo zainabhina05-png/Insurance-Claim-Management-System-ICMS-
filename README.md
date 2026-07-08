@@ -132,10 +132,12 @@ The system follows a **three-tier architecture**:
 
 ## 📊 Diagrams and Visualizations
 
+This section contains comprehensive visual representations of the Insurance Claim Management System architecture and workflows.
+
 ### Use Case Diagram
 ![Use Case Diagram](UseCaseDiagram%20insurance%20diagram.drawio.png)
 
-Illustrates the interactions between different actors (Claimants, Claim Officers, Administrators) and the system use cases.
+Illustrates the interactions between different actors (Claimants, Claim Officers, Administrators) and the system use cases. This diagram provides a clear overview of system functionality from the user's perspective.
 
 ### Entity-Relationship Diagram (ERD)
 ![ERD Diagram](ERD%20diagram%20insurance%20claim.png)
@@ -163,7 +165,7 @@ Detailed breakdown of major system processes and data flows.
 ### Activity Diagram
 ![Activity Diagram](Insurance%20claim%20diagram%20(activity).drawio.png)
 
-Depicts the workflow and decision points in the claim processing lifecycle.
+Depicts the complete workflow and decision points in the claim processing lifecycle, from initial submission through final resolution. These diagrams were created to visualize system behavior and support both development and stakeholder communication.
 
 ---
 
