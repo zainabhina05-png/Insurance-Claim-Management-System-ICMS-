@@ -246,7 +246,12 @@ Analysis of existing insurance claim management solutions including:
 **Group 4 - BSSE Program**
 
 This project was developed as part of the Software Requirements Engineering course in the Bachelor of Software Systems Engineering program.
-created by Zainab.
+
+### Project Creator
+Created by **Zainab Naeem** - Lead Requirements Engineer and Project Coordinator
+
+### Acknowledgments
+Special thanks to all team members who contributed to the requirements gathering, analysis, and documentation phases of this project.
 ---
 
 ## 🚀 Getting Started
